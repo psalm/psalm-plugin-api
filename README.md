@@ -8,6 +8,11 @@ This allows breaking changes within Psalm's plugin API, without requiring a majo
 
 ## Changelog
 
+### `0.5.5`
+
+- `Psalm\Codebase#addTaintDatabaseWrite()` and `#addTaintDatabaseRead()` connect a data flow node to a column of a table of the database the queries Psalm reads store in and read from, such as the fields of the models of an ORM (vimeo/psalm#14382). A null table or column is any.
+- `Psalm\Storage\FunctionLikeParameter#$key_sinks` holds the sinks of the values under literal keys of the array given to the parameter, by key: those of `@psalm-taint-sink <kind> $param['key']` (vimeo/psalm#14955).
+
 ### `0.5.4`
 
 - [BC] `Psalm\Context#$fully_assigned_var_ids` was removed (vimeo/psalm#15326): Psalm works out the offsets and properties known after an `if` from the contexts of its branches.
