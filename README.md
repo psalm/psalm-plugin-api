@@ -8,6 +8,10 @@ This allows breaking changes within Psalm's plugin API, without requiring a majo
 
 ## Changelog
 
+### `0.5.6`
+
+- [BC] `Psalm\Type\Atomic\TTemplateIndexedAccess#$offset_param_name` (a template name) and the second constructor parameter were replaced by `#$offset`, a `Psalm\Type\Union` (vimeo/psalm#16293): the offset of `T[...]` can be any type (`T['a']`, `T[int]`, `T[Foo::A]`, `T[K|L]`), not only a template. Build `T[K]` as `new TTemplateIndexedAccess('T', new Union([$k_template_param]), $defining_class)`. Type visitors traverse the offset. It ships in a patch release because no plugin depending on this package reads the property.
+
 ### `0.5.5`
 
 - `Psalm\Codebase#addTaintDatabaseWrite()` and `#addTaintDatabaseRead()` connect a data flow node to a column of a table of the database the queries Psalm reads store in and read from, such as the fields of the models of an ORM (vimeo/psalm#14382). A null table or column is any.
