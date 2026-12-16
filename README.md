@@ -8,6 +8,10 @@ This allows breaking changes within Psalm's plugin API, without requiring a majo
 
 ## Changelog
 
+### `0.5.7`
+
+- `Psalm\Type\Atomic\TNonFalsyNonspecificLiteralString` is the type of a non-falsy literal string, written `literal-string&non-falsy-string` (vimeo/psalm#17394). It extends `Psalm\Type\Atomic\TNonEmptyNonspecificLiteralString`, which is no longer final. Psalm infers it for a truthy `literal-string` and for concatenations, interpolations and `implode()` calls that were a `non-empty-literal-string` before: check for a non-empty literal string with `instanceof TNonEmptyNonspecificLiteralString` rather than by comparing `::class`.
+
 ### `0.5.6`
 
 - [BC] `Psalm\Type\Atomic\TTemplateIndexedAccess#$offset_param_name` (a template name) and the second constructor parameter were replaced by `#$offset`, a `Psalm\Type\Union` (vimeo/psalm#16293): the offset of `T[...]` can be any type (`T['a']`, `T[int]`, `T[Foo::A]`, `T[K|L]`), not only a template. Build `T[K]` as `new TTemplateIndexedAccess('T', new Union([$k_template_param]), $defining_class)`. Type visitors traverse the offset. `#getKey()` no longer returns the `T[K]` spelling: look an indexed access up in `Union#getAtomicTypes()` by its own `getKey()`. It ships in a patch release because no plugin depending on this package reads the property.
