@@ -8,6 +8,10 @@ This allows breaking changes within Psalm's plugin API, without requiring a majo
 
 ## Changelog
 
+### `0.5.7`
+
+- `Psalm\Codebase#addTaintSourceParams()` makes the parameters of the actions of the classes extending or implementing a class or interface taint sources in their bodies, as the new `@psalm-taint-source-params` annotation on it does, for a base class a stub can't reach (vimeo/psalm#17461). `#addTaintAction()` makes a single method an action, for a controller without such a base. Call them before the analysis, e.g. from an `AfterCodebasePopulatedInterface` handler.
+
 ### `0.5.6`
 
 - [BC] `Psalm\Type\Atomic\TTemplateIndexedAccess#$offset_param_name` (a template name) and the second constructor parameter were replaced by `#$offset`, a `Psalm\Type\Union` (vimeo/psalm#16293): the offset of `T[...]` can be any type (`T['a']`, `T[int]`, `T[Foo::A]`, `T[K|L]`), not only a template. Build `T[K]` as `new TTemplateIndexedAccess('T', new Union([$k_template_param]), $defining_class)`. Type visitors traverse the offset. `#getKey()` no longer returns the `T[K]` spelling: look an indexed access up in `Union#getAtomicTypes()` by its own `getKey()`. It ships in a patch release because no plugin depending on this package reads the property.
