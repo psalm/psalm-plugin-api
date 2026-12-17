@@ -8,6 +8,10 @@ This allows breaking changes within Psalm's plugin API, without requiring a majo
 
 ## Changelog
 
+### `0.5.8`
+
+- `Psalm\Codebase#addTaintSourceParams()` makes the parameters of the actions of the classes extending or implementing a class or interface taint sources in their bodies, as the new `@psalm-taint-source-params` annotation on it does, for a base class a stub can't reach (vimeo/psalm#17461). `#addTaintAction()` makes a single method an action, for a controller without such a base. Call them before the analysis, e.g. from an `AfterCodebasePopulatedInterface` handler.
+
 ### `0.5.7`
 
 - [BC] New taint kind `pii` (`Psalm\Type\TaintKind::PII`, also named `log` in annotations), personal data, reported as `Psalm\Issue\TaintedPii` where it reaches a log, debug output or a parameter that stack traces print (vimeo/psalm#17419). It isn't user input (`ALL_INPUT` leaves it out) and has no built-in source: mark personal data with `Psalm\Codebase#addTaintSource()` or an `AddTaintsInterface` handler returning `TaintKind::PII`. A complement leaves it out: `Codebase#getOrRegisterTaint('~header')` no longer includes `pii`, and a `RemoveTaintsInterface` handler returning such a complement keeps it, so add `TaintKind::PII` to give or remove personal data. `TaintKind::ALL` still includes it. `getOrRegisterTaint('pii')` and `('log')` return the built-in bit. It ships in a patch release because it already shipped in Psalm 7.43.0 with plugin API `0.5.6`, and only a complement that should carry personal data needs a change.
