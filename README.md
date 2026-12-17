@@ -8,6 +8,10 @@ This allows breaking changes within Psalm's plugin API, without requiring a majo
 
 ## Changelog
 
+### `0.5.7`
+
+- `Psalm\Storage\ClassLikeStorage#addPropertyReadTaintSource()` makes each instance read of a property of a class a taint source, whatever answers the read: a declared property, a `@property`, `__get()` or a property provider (vimeo/psalm#17510). Call it in an `AfterClassLikeVisitInterface` handler. The classes extending the class, using the trait or implementing the interface get the taints too, unless they are given their own for the property; `0` opts a class and the classes below it out. Several calls for one property add up, and the sources of `@psalm-taint-source` stay.
+
 ### `0.5.6`
 
 - [BC] `Psalm\Type\Atomic\TTemplateIndexedAccess#$offset_param_name` (a template name) and the second constructor parameter were replaced by `#$offset`, a `Psalm\Type\Union` (vimeo/psalm#16293): the offset of `T[...]` can be any type (`T['a']`, `T[int]`, `T[Foo::A]`, `T[K|L]`), not only a template. Build `T[K]` as `new TTemplateIndexedAccess('T', new Union([$k_template_param]), $defining_class)`. Type visitors traverse the offset. `#getKey()` no longer returns the `T[K]` spelling: look an indexed access up in `Union#getAtomicTypes()` by its own `getKey()`. It ships in a patch release because no plugin depending on this package reads the property.
