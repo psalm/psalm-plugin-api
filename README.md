@@ -8,6 +8,10 @@ This allows breaking changes within Psalm's plugin API, without requiring a majo
 
 ## Changelog
 
+### `0.5.8`
+
+- [BC] The members of `Psalm\Context` that Psalm 7.34.0 to 7.44.0 added for its own bookkeeping of references, clauses and found properties are `@internal` (vimeo/psalm#17523): `Context#$in_cli_only_anonymous_class`, `#releaseReferencesOf()`, `#forgetReleasedReferencesOf()`, `#forgetReferencesReleasedFromBoundOnes()`, `#keepReferencesReleasedOnEveryPath()`, `::withoutReferencesReboundIn()`, `#forgetKeepingReferencesPossiblyBound()`, `#intersectReleasedReferences()`, `#detachReferencesTo()`, `::getLatestRemovalStamp()`, `#hasFoundProperty()`, `#containsNeedle()`, `#forgetFoundProperty()`, `#getItemsForgottenIn()`, `#calculateClauseNegations()`, `#getClausesForNextOperand()` and `#isUnreachableForThis()`, and the protected `Psalm\Type\Reconciler::isAnalysedForAnotherClass()`. Psalm reports a plugin using them as `InternalMethod` or `InternalProperty`. It ships in a patch release because no plugin depending on this package uses them.
+
 ### `0.5.7`
 
 - [BC] New taint kind `pii` (`Psalm\Type\TaintKind::PII`, also named `log` in annotations), personal data, reported as `Psalm\Issue\TaintedPii` where it reaches a log, debug output or a parameter that stack traces print (vimeo/psalm#17419). It isn't user input (`ALL_INPUT` leaves it out) and has no built-in source: mark personal data with `Psalm\Codebase#addTaintSource()` or an `AddTaintsInterface` handler returning `TaintKind::PII`. A complement leaves it out: `Codebase#getOrRegisterTaint('~header')` no longer includes `pii`, and a `RemoveTaintsInterface` handler returning such a complement keeps it, so add `TaintKind::PII` to give or remove personal data. `TaintKind::ALL` still includes it. `getOrRegisterTaint('pii')` and `('log')` return the built-in bit. It ships in a patch release because it already shipped in Psalm 7.43.0 with plugin API `0.5.6`, and only a complement that should carry personal data needs a change.
