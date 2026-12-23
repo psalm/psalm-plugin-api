@@ -8,6 +8,10 @@ This allows breaking changes within Psalm's plugin API, without requiring a majo
 
 ## Changelog
 
+### `0.5.9`
+
+- `Psalm\Plugin\PluginFileReadsInterface` lets a plugin entry point name the project files it reads itself (vimeo/psalm#17942): `getFileReads()` returns `Psalm\Plugin\PluginFileReads::only($paths)` if it reads nothing else, or `::atLeast($paths)` if it also reads files it cannot name. `$paths` are files, directories and patterns (`*`, `?`, `**`), relative to the directory of the config file. The second argument, `$nonFileState`, stands for what is not a file, such as an environment variable. After a change to one of the files, `psalm` starts its caches again and `psalm-mcp` loads the project again. `psalm --overlay` refuses to replace one, and lists the plugins that do not return `only()` in `not_modelled`. Name every path the plugin tries, not only the one it finds, and no file that a run writes. Nothing changes for a plugin that does not implement the interface.
+
 ### `0.5.8`
 
 - [BC] The members of `Psalm\Context` that Psalm 7.34.0 to 7.44.0 added for its own bookkeeping of references, clauses and found properties are `@internal` (vimeo/psalm#17523): `Context#$in_cli_only_anonymous_class`, `#releaseReferencesOf()`, `#forgetReleasedReferencesOf()`, `#forgetReferencesReleasedFromBoundOnes()`, `#keepReferencesReleasedOnEveryPath()`, `::withoutReferencesReboundIn()`, `#forgetKeepingReferencesPossiblyBound()`, `#intersectReleasedReferences()`, `#detachReferencesTo()`, `::getLatestRemovalStamp()`, `#hasFoundProperty()`, `#containsNeedle()`, `#forgetFoundProperty()`, `#getItemsForgottenIn()`, `#calculateClauseNegations()`, `#getClausesForNextOperand()` and `#isUnreachableForThis()`, and the protected `Psalm\Type\Reconciler::isAnalysedForAnotherClass()`. Psalm reports a plugin using them as `InternalMethod` or `InternalProperty`. It ships in a patch release because no plugin depending on this package uses them.
