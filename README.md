@@ -8,6 +8,10 @@ This allows breaking changes within Psalm's plugin API, without requiring a majo
 
 ## Changelog
 
+### `0.5.10`
+
+- `Psalm\Codebase#getAttributeArgType()` returns the type of an argument of an attribute, a `Psalm\Storage\AttributeArg`, as a `Psalm\Type\Union` (vimeo/psalm#18197). `AttributeArg#$type` is an unresolved constant expression when the argument uses a constant, as in `#[Autowire(service: Foo::ID)]`: call this method instead of resolving it with the internal `Psalm\Internal\Codebase\ConstantTypeResolver`. The type is `mixed` when the constant refers to itself.
+
 ### `0.5.9`
 
 - `Psalm\Plugin\PluginFileReadsInterface` lets a plugin entry point name the project files it reads itself (vimeo/psalm#17942): `getFileReads()` returns `Psalm\Plugin\PluginFileReads::only($paths)` if it reads nothing else, or `::atLeast($paths)` if it also reads files it cannot name. `$paths` are files, directories and patterns (`*`, `?`, `**`), relative to the directory of the config file. The second argument, `$nonFileState`, stands for what is not a file, such as an environment variable. After a change to one of the files, `psalm` starts its caches again and `psalm-mcp` loads the project again. `psalm --overlay` refuses to replace one, and lists the plugins that do not return `only()` in `not_modelled`. Name every path the plugin tries, not only the one it finds, and no file that a run writes. Nothing changes for a plugin that does not implement the interface.
