@@ -8,6 +8,10 @@ This allows breaking changes within Psalm's plugin API, without requiring a majo
 
 ## Changelog
 
+### `0.5.11`
+
+- `Psalm\Context#$calling_method_id` is now documented as `lowercase-string&non-falsy-string|null`, and the `$calling_method_id` parameter of `Psalm\Codebase#methodExists()` as `non-falsy-string|MethodIdentifier|null` (vimeo/psalm#18945). Nothing changes at runtime, but Psalm can report a plugin that passes any `string`.
+
 ### `0.5.10`
 
 - `Psalm\Codebase#getAttributeArgType()` returns the type of an argument of an attribute, a `Psalm\Storage\AttributeArg`, as a `Psalm\Type\Union` (vimeo/psalm#18197). `AttributeArg#$type` is an unresolved constant expression when the argument uses a constant, as in `#[Autowire(service: Foo::ID)]`: call this method instead of resolving it with the internal `Psalm\Internal\Codebase\ConstantTypeResolver`. The type is `mixed` when the constant refers to itself.
