@@ -11,6 +11,7 @@ This allows breaking changes within Psalm's plugin API, without requiring a majo
 ### `0.5.11`
 
 - `Psalm\Context#$calling_method_id` is now documented as `lowercase-string&non-falsy-string|null`, and the `$calling_method_id` parameter of `Psalm\Codebase#methodExists()` as `non-falsy-string|MethodIdentifier|null` (vimeo/psalm#18945). Nothing changes at runtime, but Psalm can report a plugin that passes any `string`.
+- `Psalm\Plugin\PluginInitConfigInterface` lets a plugin entry point change the `psalm.xml` that `psalm --init` creates (vimeo/psalm#18968): `configureInit()` gets a `Psalm\Plugin\InitConfig`. Its `set()` replaces an attribute of `<psalm>`. `addProjectFiles()`, `addIgnoreFiles()`, `addIssueHandler()` and `addForbiddenFunctions()` add to the section they are named after and keep what it has. `printMessage()` tells the user something, and `#$xml`, a `SimpleXMLElement`, is for everything else. Psalm checks the config after each plugin and keeps all of its changes or none: a plugin can't ignore the source of the project, set the global `errorLevel` or lower a security issue. `psalm --init` also lists the plugins that `composer.json` requires in `<plugins>`, so it now loads and constructs them, whether or not they implement the interface.
 
 ### `0.5.10`
 
